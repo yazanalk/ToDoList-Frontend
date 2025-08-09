@@ -68,11 +68,12 @@ function App() {
   const [taskDesc, setTaskDesc] = useState('');
   const [tasks, setTasks] = useState([]);
 
-  
+  const API_BASE_URL = 'https://todolist-backend-hudr.onrender.com';
+  //http://localhost:8080/api/tasks
   // Fetch tasks from backend and update tasks state
   const fetchTasks = async () => {
     try {
-      const res = await axios.get('http://localhost:8080/api/tasks');
+      const res = await axios.get(`${API_BASE_URL}/api/tasks`);
       setTasks(res.data);
     } catch (err) {
       setTasks([{ title: 'Error', description: 'Failed to connect to backend' }]);
@@ -89,7 +90,7 @@ function App() {
    // Add task to backend, then refresh list
   const handleAddTask = async (task) => {
     try {
-      await axios.post('http://localhost:8080/api/tasks', task);
+      await axios.post(`${API_BASE_URL}/api/tasks`, task);
       fetchTasks(); // Refresh tasks from backend
     } catch (err) {
       // Optionally handle error

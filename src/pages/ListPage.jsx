@@ -5,6 +5,8 @@ import TaskList from '../components/TaskList';
 import axios from 'axios';
 
 function ListPage({ tasks, setTasks }) {
+  const API_BASE_URL = 'https://todolist-backend-hudr.onrender.com';
+
   const navigate = useNavigate();
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState('');
@@ -12,12 +14,12 @@ function ListPage({ tasks, setTasks }) {
 
   const handleDelete = async (task) => {
     try {
-      await axios.delete(`http://localhost:8080/api/tasks/${task.id}`);
+      await axios.delete(`${API_BASE_URL}/api/tasks/${task.id}`);
       setTasks(tasks.filter(t => t.id !== task.id));
     } catch (err) {
       alert('Failed to delete task');
     }
-  };
+  };  
 
   // Start editing
   const handleEdit = (task) => {
@@ -30,7 +32,7 @@ function ListPage({ tasks, setTasks }) {
   const handleSave = async (task) => {
     try {
       const updatedTask = { ...task, title: editTitle, description: editDescription };
-      await axios.put(`http://localhost:8080/api/tasks/${task.id}`, updatedTask);
+      await axios.put(`${API_BASE_URL}/api/tasks/${task.id}`, updatedTask);
       setTasks(tasks.map(t => t.id === task.id ? updatedTask : t));
       setEditingId(null);
     } catch (err) {
@@ -48,7 +50,7 @@ function ListPage({ tasks, setTasks }) {
     try {
       const updatedTask = { ...task, completed: !task.completed };
       await axios.put(
-        `http://localhost:8080/api/tasks/${task.id}/complete`,
+        `${API_BASE_URL}/api/tasks/${task.id}/complete`,
         { completed: updatedTask.completed }
       );
       setTasks(tasks.map(t => t.id === task.id ? updatedTask : t));
